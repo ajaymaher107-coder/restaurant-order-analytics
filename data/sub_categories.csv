@@ -1,0 +1,19 @@
+scid,cat_id,name
+1,1,Veg Soup
+2,1,Veg Starter (Tandoor)
+3,1,Veg Starter (Chinese)
+4,1,Veg Main Course (Paneer)
+5,1,Veg Main Course (Veg & Dal)
+6,2,Non-Veg Soup
+7,2,Chicken Starter
+8,2,Mutton & Seafood Starter
+9,2,Chicken Main Course
+10,2,Mutton & Egg Main Course
+11,3,Hot Indian Sweets
+12,3,Ice Cream & Kulfi
+13,4,Tandoori Roti & Naan
+14,4,Stuffed Paratha & Kulcha
+15,5,Veg Rice & Biryani
+16,5,Non-Veg Biryani
+17,6,Hot & Cold Beverages
+18,6,Mocktails & Shakes

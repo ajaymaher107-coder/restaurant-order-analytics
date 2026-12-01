@@ -1,0 +1,74 @@
+mid,name,scid,price,is_available
+1,Tomato Dhaniya Shorba,1,120.00,True
+2,Veg Manchow Soup,1,140.00,True
+3,Sweet Corn Veg Soup,1,135.00,True
+4,Hot and Sour Veg Soup,1,140.00,True
+5,Cream of Mushroom Soup,1,160.00,True
+6,Paneer Tikka Dry,2,260.00,True
+7,Paneer Malai Tikka,2,280.00,True
+8,Hara Bhara Kabab,2,220.00,True
+9,Tandoori Mushroom,2,240.00,True
+10,Veg Seekh Kabab,2,210.00,True
+11,Veg Manchurian Dry,3,190.00,True
+12,Paneer Chilli Dry,3,250.00,True
+13,Crispy Corn Pepper Salt,3,200.00,True
+14,Honey Chilli Potato,3,180.00,True
+15,Veg Spring Roll,3,195.00,True
+16,Paneer Butter Masala,4,310.00,True
+17,Kadai Paneer,4,295.00,True
+18,Palak Paneer,4,280.00,True
+19,Paneer Tikka Masala,4,320.00,True
+20,Shahi Paneer,4,310.00,True
+21,Dal Fry,5,160.00,True
+22,Dal Tadka,5,180.00,True
+23,Dal Makhani,5,230.00,True
+24,Veg Kolhapuri,5,240.00,True
+25,Mix Veg Handi,5,250.00,True
+26,Mushroom Masala,5,265.00,True
+27,Chicken Manchow Soup,6,160.00,True
+28,Chicken Clear Soup,6,150.00,True
+29,Mutton Paya Shorba,6,210.00,False
+30,Chicken 65,7,290.00,True
+31,Chicken Tikka,7,310.00,True
+32,Tandoori Chicken (Half),7,320.00,True
+33,Tandoori Chicken (Full),7,580.00,True
+34,Chicken Lollipop (6 pcs),7,280.00,True
+35,Chilli Chicken Dry,7,290.00,True
+36,Mutton Seekh Kabab,8,380.00,True
+37,Fish Amritsari Tikka,8,360.00,True
+38,Prawns Koliwada,8,420.00,True
+39,Butter Chicken (Boneless),9,390.00,True
+40,Chicken Tikka Masala,9,370.00,True
+41,Chicken Handi,9,350.00,True
+42,Chicken Kolhapuri,9,340.00,True
+43,Murg Musallam,9,450.00,True
+44,Mutton Rogan Josh,10,460.00,True
+45,Mutton Bhuna Gosht,10,480.00,True
+46,Egg Curry,10,210.00,True
+47,Egg Masala,10,220.00,True
+48,Hot Gulab Jamun (2 pcs),11,90.00,True
+49,Moong Dal Halwa,11,130.00,True
+50,Gajar Ka Halwa,11,120.00,False
+51,Vanilla Ice Cream Scoop,12,80.00,True
+52,Matka Malai Kulfi,12,110.00,True
+53,Sizzling Brownie with Ice Cream,12,210.00,True
+54,Tandoori Roti,13,30.00,True
+55,Butter Roti,13,40.00,True
+56,Plain Naan,13,45.00,True
+57,Butter Naan,13,55.00,True
+58,Garlic Butter Naan,13,75.00,True
+59,Aloo Paratha,14,90.00,True
+60,Cheese Garlic Naan,14,110.00,True
+61,Amritsari Stuffed Kulcha,14,95.00,True
+62,Steamed Basmati Rice,15,130.00,True
+63,Jeera Rice,15,160.00,True
+64,Veg Dum Biryani,15,260.00,True
+65,Paneer Tikka Biryani,15,295.00,True
+66,Chicken Dum Biryani,16,340.00,True
+67,Chicken Tikka Biryani,16,360.00,True
+68,Hyderabadi Mutton Biryani,16,440.00,True
+69,Masala Chaas (Buttermilk),17,60.00,True
+70,Sweet Punjabi Lassi,17,90.00,True
+71,Fresh Lime Soda,17,75.00,True
+72,Virgin Mojito,18,140.00,True
+73,Cold Coffee with Ice Cream,18,160.00,True
