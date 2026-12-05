@@ -1,18 +1,12 @@
-from sqlalchemy import create_engine
-from sqlalchemy.orm import sessionmaker, declarative_base
+import pymysql
+import pymysql.cursors
 
-# Format: mysql+pymysql://<username>:<password>@<host>:<port>/<database_name>
-DATABASE_URL = "mysql+pymysql://root:root@localhost:3306/restaurant_db"
-
-engine = create_engine(DATABASE_URL)
-SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
-
-Base = declarative_base()
-
-# Dependency to get DB session in FastAPI routes
-def get_db():
-    db = SessionLocal()
-    try:
-        yield db
-    finally:
-        db.close()
+def get_db_connection():
+    return pymysql.connect(
+        host="localhost",
+        user="root",
+        password="root",      # <-- Put your MySQL password here
+        database="restaurant_db",
+        port=3306,
+        cursorclass=pymysql.cursors.DictCursor
+    )

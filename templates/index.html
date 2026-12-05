@@ -2,19 +2,24 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Restaurant Billing & Order System</title>
+    <title>Restaurant Management System — POS</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 <body class="bg-light">
 
-<nav class="navbar navbar-dark bg-dark mb-4">
-    <div class="container">
-        <span class="navbar-brand mb-0 h1">🍽️ Restaurant Order & Billing Portal</span>
+<nav class="navbar navbar-dark bg-dark mb-4 shadow-sm">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <span class="navbar-brand mb-0 h1">🍽️ Restaurant Management System</span>
+        <div class="d-flex gap-2">
+            <a href="/" class="btn btn-light btn-sm fw-bold">🛒 POS & Place Order</a>
+            <a href="/manage-menu" class="btn btn-outline-info btn-sm fw-bold">📋 Manage Menu</a>
+            <a href="/orders" class="btn btn-outline-light btn-sm fw-bold">🧾 View Orders & Pay</a>
+            <a href="/dashboard" class="btn btn-warning btn-sm fw-bold">📊 Sales Report</a>
+        </div>
     </div>
 </nav>
 
-<div class="container">
-    <!-- Flash Messages -->
+<div class="container pb-5">
     {% with messages = get_flashed_messages(with_categories=true) %}
       {% if messages %}
         {% for category, message in messages %}
@@ -27,11 +32,9 @@
     {% endwith %}
 
     <div class="row">
-        <!-- Left Sidebar: Filter & Add Customer -->
         <div class="col-md-4 mb-4">
-            <!-- Filter by Sub-Category Card -->
             <div class="card shadow-sm mb-4">
-                <div class="card-header bg-primary text-white fw-bold">Filter Menu</div>
+                <div class="card-header bg-primary text-white fw-bold">Filter Food Menu</div>
                 <div class="card-body">
                     <form method="GET" action="/">
                         <label class="form-label">Select Sub-Category</label>
@@ -39,7 +42,7 @@
                             <option value="">-- All Menu Items --</option>
                             {% for sc in sub_categories %}
                                 <option value="{{ sc.scid }}" {% if selected_scid == sc.scid %}selected{% endif %}>
-                                    {{ sc.name }}
+                                    {{ sc.name }} ({{ sc.category }})
                                 </option>
                             {% endfor %}
                         </select>
@@ -50,7 +53,6 @@
                 </div>
             </div>
 
-            <!-- Add New Customer Card -->
             <div class="card shadow-sm">
                 <div class="card-header bg-success text-white fw-bold">+ Register New Customer</div>
                 <div class="card-body">
@@ -73,13 +75,12 @@
             </div>
         </div>
 
-        <!-- Right Section: Menu & Place Order Form -->
         <div class="col-md-8">
             <form method="POST" action="/place_order">
                 <div class="card shadow-sm mb-4">
                     <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
-                        <span class="fw-bold">Create New Order</span>
-                        <button type="submit" class="btn btn-warning btn-sm fw-bold">🛒 Place Order & Generate Bill</button>
+                        <span class="fw-bold">Place New Order</span>
+                        <button type="submit" class="btn btn-warning btn-sm fw-bold">🛒 Place Order & Print Bill</button>
                     </div>
                     <div class="card-body">
                         <div class="row mb-3">
@@ -93,16 +94,16 @@
                                 </select>
                             </div>
                             <div class="col-md-5">
-                                <label class="form-label fw-bold">Payment Mode *</label>
+                                <label class="form-label fw-bold">Payment Status / Mode *</label>
                                 <select name="payment_method" class="form-select">
-                                    <option value="UPI">UPI (GPay / PhonePe)</option>
-                                    <option value="Cash">Cash</option>
-                                    <option value="Card">Credit / Debit Card</option>
+                                    <option value="Pending">Pay Later (Unpaid Bill)</option>
+                                    <option value="UPI">Paid via UPI</option>
+                                    <option value="Cash">Paid via Cash</option>
+                                    <option value="Card">Paid via Card</option>
                                 </select>
                             </div>
                         </div>
 
-                        <!-- Menu Table -->
                         <div class="table-responsive" style="max-height: 480px; overflow-y: auto;">
                             <table class="table table-hover align-middle">
                                 <thead class="table-light sticky-top">
@@ -133,12 +134,6 @@
         </div>
     </div>
 </div>
-<nav class="navbar navbar-dark bg-dark mb-4">
-    <div class="container d-flex justify-content-between align-items-center">
-        <span class="navbar-brand mb-0 h1">🍽️ Restaurant Order & Billing Portal</span>
-        <a href="/dashboard" class="btn btn-warning btn-sm fw-bold">📈 Owner Sales Dashboard</a>
-    </div>
-</nav>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
