@@ -7,11 +7,6 @@ app = Flask(__name__)
 app.secret_key = "restaurant_secret_key"
 
 
-# =========================================================================
-# WEB UI ROUTES (HTML PAGES)
-# =========================================================================
-
-# 1. POS BILLING HOME PAGE (Display Menu + Place Order)
 @app.route("/")
 def index():
     scid = request.args.get("scid", type=int)
@@ -52,7 +47,6 @@ def index():
         conn.close()
 
 
-# Register New Customer from Sidebar Form
 @app.route("/add_customer", methods=["POST"])
 def add_customer():
     cname = request.form.get("cname", "").strip()
@@ -82,7 +76,6 @@ def add_customer():
     return redirect(url_for("index"))
 
 
-# 5. PLACE ORDER (FROM POS WEB FORM)
 @app.route("/place_order", methods=["POST"])
 def place_order_web():
     cid = request.form.get("cid", type=int)
@@ -137,7 +130,6 @@ def place_order_web():
         conn.close()
 
 
-# 6. PRINT BILL / RECEIPT PAGE
 @app.route("/receipt/<int:order_id>")
 def view_receipt(order_id):
     conn = get_db_connection()
@@ -174,7 +166,6 @@ def view_receipt(order_id):
         conn.close()
 
 
-# 1, 2, 3, 4. MANAGE MENU PAGE (Display, Add, Update, Delete Food)
 @app.route("/manage-menu")
 def manage_menu():
     conn = get_db_connection()
@@ -274,7 +265,6 @@ def delete_food_web(mid):
     return redirect(url_for("manage_menu"))
 
 
-# 7 & 8. VIEW ORDERS & PROCESS PAYMENT PAGE
 @app.route("/orders")
 def view_orders_page():
     status_filter = request.args.get("status", "")
@@ -328,7 +318,6 @@ def process_payment_web(order_id):
     return redirect(next_page)
 
 
-# 9. OWNER SALES REPORT & ANALYTICS DASHBOARD
 @app.route("/dashboard")
 def dashboard():
     period = request.args.get("period", "1m")
@@ -454,10 +443,6 @@ def dashboard():
     finally:
         conn.close()
 
-
-# =========================================================================
-# JSON REST API ENDPOINTS (ALL 9 FEATURES FOR POSTMAN / API TESTING)
-# =========================================================================
 
 @app.route("/api/menu", methods=["GET"])
 def api_get_menu():
